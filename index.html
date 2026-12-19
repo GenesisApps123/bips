@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIPS — Busca Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img
+        src="./bips.png"
+        alt="Logomarca BIPS - Busca Inteligente"
+        class="brand-logo"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+      />
+      <div id="logoFallback" class="brand-fallback" style="display: none;">
+        <span class="gear-dot"></span>
+        <div>
+          <strong class="brand-title">BIPS</strong>
+          <small class="brand-sub">busca inteligente</small>
+        </div>
+      </div>
+    </div>
+    <span class="badge">Sem API • Coleta & Formatação Local</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Coleta e formatação de contatos para WhatsApp</h1>
+      <p class="subtitle">
+        Informe <strong>UF</strong>, <strong>Cidade</strong> e <strong>Ramo</strong>. Como navegadores bloqueiam scraping direto de buscadores sem API, use o <strong>Extrator de Texto/CSV</strong> abaixo para colher contatos de fontes que você já abriu ou exportou, e o <strong>Gerador de Consultas</strong> para acelerar sua pesquisa.
+      </p>
+
+      <form id="searchForm" class="grid-3">
+        <div class="field">
+          <label for="estado">Estado (UF)</label>
+          <select id="estado" required>
+            <option value="">Selecione</option>
+            <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+            <option value="AM">AM</option><option value="BA">BA</option><option value="CE" selected>CE</option>
+            <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+            <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+            <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+            <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+            <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+            <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+            <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" type="text" placeholder="Ex.: Várzea Alegre" required />
+        </div>
+
+        <div class="field">
+          <label for="ramo">Ramo da empresa</label>
+          <input id="ramo" type="text" placeholder="Ex.: distribuidora, clínica, oficina" required />
+        </div>
+      </form>
+
+      <div class="field mt-16">
+        <label for="rawInput">Colar texto, lista ou CSV copiado de páginas/diretórios (colheita automática)</label>
+        <textarea
+          id="rawInput"
+          rows="5"
+          placeholder="Cole aqui trechos com nomes de empresas, telefones (88) 99999-0000 ou e-mails..."
+        ></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnExtract" class="btn btn-primary">Colher contatos</button>
+        <button type="button" id="btnSample" class="btn btn-ghost">Carregar exemplo</button>
+        <button type="button" id="btnClear" class="btn btn-ghost">Limpar</button>
+      </div>
+    </section>
+
+    <section class="card mt-20">
+      <div class="section-head">
+        <h2>Consultas prontas (sem chave de API)</h2>
+        <span id="queryPreview" class="mono muted"></span>
+      </div>
+      <div id="queriesList" class="queries"></div>
+    </section>
+
+    <section class="card mt-20">
+      <div class="section-head">
+        <h2>Contatos colhidos (<span id="count">0</span>)</h2>
+        <div class="actions compact">
+          <button type="button" id="btnCopyAll" class="btn btn-accent">Copiar tudo para WhatsApp</button>
+          <button type="button" id="btnExportCsv" class="btn btn-ghost">Baixar CSV</button>
+        </div>
+      </div>
+
+      <textarea id="whatsappOutput" class="whatsapp-box" rows="8" readonly placeholder="Os contatos formatados para WhatsApp aparecerão aqui..."></textarea>
+
+      <div id="resultsList" class="results"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
